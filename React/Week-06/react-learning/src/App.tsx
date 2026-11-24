@@ -1,6 +1,7 @@
 import './App.css'
 import avatarImg from './assets/avatar.svg'
 import Profile from './Profile'
+import ProfileCard from './ProfileCard'
 
 function App() {
   const isAvailable = true
@@ -38,6 +39,20 @@ function App() {
         skills={profile.skills}
         avatarUrl={avatarImg}
       />
+
+      <section className="cards-section">
+        <h2>Team Profile Cards</h2>
+        <ProfileCard
+          name="Aditya Kale"
+          occupation=".NET & TypeScript Developer"
+          location="Nashik, India"
+        />
+        <ProfileCard
+          name="Rahul Sharma"
+          occupation="Frontend React Engineer"
+          location="Pune, India"
+        />
+      </section>
     </main>
   )
 }
