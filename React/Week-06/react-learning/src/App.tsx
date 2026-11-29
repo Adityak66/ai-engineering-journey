@@ -1,48 +1,68 @@
 import './App.css'
 import Card from './components/Card'
+import Counter from './components/Counter'
 import { type Employee } from './components/EmployeeCard'
 import EmployeeList from './components/EmployeeList'
+import EmployeeProfileUpdater from './components/EmployeeProfileUpdater'
 import Footer from './components/Footer'
 import Header from './components/Header'
+import InteractiveEmployeeList from './components/InteractiveEmployeeList'
 import Sidebar from './components/Sidebar'
+import ToggleDetails from './components/ToggleDetails'
 
 function App() {
-  const employees: Employee[] = [
+  const initialEmployees: Employee[] = [
     { id: 101, name: 'Rahul', salary: 50000, department: 'IT', role: 'Software Engineer' },
     { id: 102, name: 'Priya', salary: 60000, department: 'HR', role: 'HR Lead' },
     { id: 103, name: 'Amit', salary: 45000, department: 'Finance' },
-    { id: 104, name: 'Aditya', salary: 72000, department: 'IT', role: 'Full-Stack Developer' },
-    { id: 105, name: 'Sarah', salary: 55000, department: 'Sales', role: 'Account Executive' },
-    { id: 106, name: 'Kavita', salary: 48000, department: 'Finance' },
   ]
 
-  const totalPayroll = employees.reduce((sum, emp) => sum + emp.salary, 0)
+  const totalPayroll = initialEmployees.reduce((sum, emp) => sum + emp.salary, 0)
 
   return (
     <div className="app-shell">
-      <Header />
+      <Header
+        title="Employee Management"
+        subtitle="React State, useState Hook, and Immutable Updates"
+      />
 
       <div className="app-body">
-        <Sidebar activeItem="Employees" />
+        <Sidebar
+          items={['Dashboard', 'Employees', 'State Practice', 'Settings']}
+          activeItem="State Practice"
+        />
 
         <main className="app-main">
-          <h2 className="dashboard-heading">Employee Dashboard</h2>
+          <h2 className="dashboard-heading">useState Exercises</h2>
 
-          {/* Demonstrates passing JSX as children into the reusable Card wrapper */}
+          <div className="state-grid">
+            <Counter />
+            <ToggleDetails />
+          </div>
+
+          <div className="section-spacing">
+            <EmployeeProfileUpdater />
+          </div>
+
+          <div className="section-spacing">
+            <InteractiveEmployeeList initialEmployees={initialEmployees} />
+          </div>
+
+          <h2 className="dashboard-heading section-spacing">Team Overview</h2>
           <Card className="summary-card">
-            <h2>Team Overview</h2>
+            <h2>Snapshot Summary</h2>
             <div className="summary-stats">
               <p>
-                Total Employees: <strong>{employees.length}</strong>
+                Initial Employees: <strong>{initialEmployees.length}</strong>
               </p>
               <p>
-                Monthly Payroll: <strong>₹{totalPayroll.toLocaleString('en-IN')}</strong>
+                Base Payroll: <strong>₹{totalPayroll.toLocaleString('en-IN')}</strong>
               </p>
             </div>
           </Card>
 
-          <h2 className="dashboard-heading">Employee List</h2>
-          <EmployeeList employees={employees} />
+          <h2 className="dashboard-heading">Static Employee Cards</h2>
+          <EmployeeList employees={initialEmployees} />
         </main>
       </div>
 
