@@ -2,12 +2,17 @@ import './App.css'
 import Card from './components/Card'
 import Counter from './components/Counter'
 import { type Employee } from './components/EmployeeCard'
+import EmployeeDetails from './components/EmployeeDetails'
 import EmployeeList from './components/EmployeeList'
 import EmployeeProfileUpdater from './components/EmployeeProfileUpdater'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import InteractiveEmployeeList from './components/InteractiveEmployeeList'
+import LoadingStatus from './components/LoadingStatus'
+import LoginToggle from './components/LoginToggle'
+import PasswordToggle from './components/PasswordToggle'
 import Sidebar from './components/Sidebar'
+import ThemeToggle from './components/ThemeToggle'
 import ToggleDetails from './components/ToggleDetails'
 
 function App() {
@@ -23,17 +28,30 @@ function App() {
     <div className="app-shell">
       <Header
         title="Employee Management"
-        subtitle="React State, useState Hook, and Immutable Updates"
+        subtitle="React Event Handling, State, and Conditional Rendering"
       />
 
       <div className="app-body">
         <Sidebar
-          items={['Dashboard', 'Employees', 'State Practice', 'Settings']}
-          activeItem="State Practice"
+          items={['Dashboard', 'Employees', 'Events & Conditions', 'Settings']}
+          activeItem="Events & Conditions"
         />
 
         <main className="app-main">
-          <h2 className="dashboard-heading">useState Exercises</h2>
+          <h2 className="dashboard-heading">Event Handling &amp; Conditional Rendering</h2>
+
+          <div className="state-grid">
+            <LoginToggle />
+            <PasswordToggle />
+            <ThemeToggle />
+            <EmployeeDetails />
+          </div>
+
+          <div className="section-spacing">
+            <LoadingStatus />
+          </div>
+
+          <h2 className="dashboard-heading section-spacing">useState Exercises</h2>
 
           <div className="state-grid">
             <Counter />
