@@ -226,6 +226,13 @@
   background-color: #fef2f2;
 }
 
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-icon-danger:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 2px;
+}
+
 .search-controls {
   display: flex;
   flex-direction: column;

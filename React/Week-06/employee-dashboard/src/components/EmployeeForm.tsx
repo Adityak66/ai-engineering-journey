@@ -6,11 +6,12 @@ import type { Employee } from '../types/employee'
 interface EmployeeFormProps {
   onAdd: (employee: Employee) => void
   nextId?: number
+  existingEmails?: string[]
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function EmployeeForm({ onAdd, nextId }: EmployeeFormProps) {
+function EmployeeForm({ onAdd, nextId, existingEmails = [] }: EmployeeFormProps) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [department, setDepartment] = useState('')
@@ -31,6 +32,11 @@ function EmployeeForm({ onAdd, nextId }: EmployeeFormProps) {
 
     if (!trimmedEmail || !EMAIL_PATTERN.test(trimmedEmail)) {
       setError('Enter a valid email address.')
+      return
+    }
+
+    if (existingEmails.includes(trimmedEmail.toLowerCase())) {
+      setError('An employee with this email already exists.')
       return
     }
 

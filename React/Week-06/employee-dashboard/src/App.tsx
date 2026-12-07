@@ -47,6 +47,14 @@ function App() {
     setDepartmentFilter('All')
   }
 
+  function handleRestoreDefault() {
+    setEmployees(initialEmployees)
+    setSearch('')
+    setDepartmentFilter('All')
+  }
+
+  const existingEmails = employees.map((emp) => emp.email.toLowerCase())
+
   return (
     <div className="dashboard-page">
       <Header
@@ -57,7 +65,11 @@ function App() {
       <main className="dashboard-content">
         <DashboardStats employees={employees} />
 
-        <EmployeeForm onAdd={handleAdd} nextId={nextEmployeeId} />
+        <EmployeeForm
+          onAdd={handleAdd}
+          nextId={nextEmployeeId}
+          existingEmails={existingEmails}
+        />
 
         <section className="panel" aria-label="Employee directory">
           <div className="panel-header">
@@ -81,6 +93,7 @@ function App() {
             <EmptyState
               hasFilters={hasActiveFilters && employees.length > 0}
               onClearFilters={handleClearFilters}
+              onRestoreDefault={handleRestoreDefault}
             />
           ) : (
             <EmployeeList
