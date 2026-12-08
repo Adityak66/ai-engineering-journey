@@ -11,7 +11,11 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "verbatimModuleSyntax": true,
-    "typeRoots": ["../react-learning/node_modules/@types"]
+    "typeRoots": ["../day-01/node_modules/@types"],
+    "paths": {
+      "react": ["../day-01/node_modules/@types/react/index.d.ts"],
+      "react/*": ["../day-01/node_modules/@types/react/*"]
+    }
   },
   "include": ["coding-test/**/*.tsx"]
 }

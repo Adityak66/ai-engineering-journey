@@ -1,20 +1,11 @@
 import { useState } from 'react'
 import './App.css'
 import Card from './components/Card'
-import Counter from './components/Counter'
-import EmployeeDetails from './components/EmployeeDetails'
 import EmployeeList from './components/EmployeeList'
-import EmployeeProfileUpdater from './components/EmployeeProfileUpdater'
 import EmployeeSearch from './components/EmployeeSearch'
 import Footer from './components/Footer'
 import Header from './components/Header'
-import InteractiveEmployeeList from './components/InteractiveEmployeeList'
-import LoadingStatus from './components/LoadingStatus'
-import LoginToggle from './components/LoginToggle'
-import PasswordToggle from './components/PasswordToggle'
 import Sidebar from './components/Sidebar'
-import ThemeToggle from './components/ThemeToggle'
-import ToggleDetails from './components/ToggleDetails'
 import type { Employee } from './types/Employee'
 
 const INITIAL_EMPLOYEES: Employee[] = [
@@ -110,36 +101,6 @@ function App() {
             }
             onReset={handleReset}
           />
-
-          <h2 className="dashboard-heading section-spacing">
-            Event Handling &amp; Conditional Rendering
-          </h2>
-
-          <div className="state-grid">
-            <LoginToggle />
-            <PasswordToggle />
-            <ThemeToggle />
-            <EmployeeDetails />
-          </div>
-
-          <div className="section-spacing">
-            <LoadingStatus />
-          </div>
-
-          <h2 className="dashboard-heading section-spacing">useState Exercises</h2>
-
-          <div className="state-grid">
-            <Counter />
-            <ToggleDetails />
-          </div>
-
-          <div className="section-spacing">
-            <EmployeeProfileUpdater />
-          </div>
-
-          <div className="section-spacing">
-            <InteractiveEmployeeList initialEmployees={INITIAL_EMPLOYEES} />
-          </div>
         </main>
       </div>
 

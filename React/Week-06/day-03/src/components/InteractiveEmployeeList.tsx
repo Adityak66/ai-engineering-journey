@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import type { Employee } from '../types/Employee'
 import Card from './Card'
+import { type Employee } from './EmployeeCard'
 
 interface InteractiveEmployeeListProps {
   initialEmployees: Employee[]
