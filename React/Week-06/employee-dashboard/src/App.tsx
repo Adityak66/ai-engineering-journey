@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import DashboardStats from './components/DashboardStats'
 import EmployeeForm from './components/EmployeeForm'
@@ -9,11 +9,54 @@ import Header from './components/Header'
 import { DEPARTMENTS, initialEmployees } from './data/initialEmployees'
 import type { Employee } from './types/employee'
 
+const STORAGE_KEY = 'employee_dashboard_employees'
+
+function isValidEmployee(value: unknown): value is Employee {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+  const item = value as Record<string, unknown>
+  return (
+    typeof item.id === 'number' &&
+    Number.isFinite(item.id) &&
+    typeof item.name === 'string' &&
+    typeof item.email === 'string' &&
+    typeof item.department === 'string' &&
+    typeof item.salary === 'number' &&
+    Number.isFinite(item.salary)
+  )
+}
+
+// Load saved employees once during initial mount; fallback to seed data on first visit.
+function loadStoredEmployees(): Employee[] {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved === null) {
+      return initialEmployees
+    }
+    const parsed: unknown = JSON.parse(saved)
+    if (!Array.isArray(parsed)) {
+      return initialEmployees
+    }
+    return parsed.filter(isValidEmployee)
+  } catch {
+    return initialEmployees
+  }
+}
+
 function App() {
-  const [employees, setEmployees] = useState<Employee[]>(initialEmployees)
+  const [employees, setEmployees] = useState<Employee[]>(loadStoredEmployees)
   const [search, setSearch] = useState<string>('')
   const [departmentFilter, setDepartmentFilter] = useState<string>('All')
-  const [nextEmployeeId, setNextEmployeeId] = useState<number>(106)
+  const [nextEmployeeId, setNextEmployeeId] = useState<number>(() => {
+    const initial = loadStoredEmployees()
+    return Math.max(105, ...initial.map((emp) => emp.id)) + 1
+  })
+
+  // Keep localStorage synchronized whenever employees are added, deleted, or restored.
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(employees))
+  }, [employees])
 
   // Keep department filter options aligned with existing seed departments and new additions.
   const availableDepartments = Array.from(
@@ -51,6 +94,7 @@ function App() {
     setEmployees(initialEmployees)
     setSearch('')
     setDepartmentFilter('All')
+    setNextEmployeeId(106)
   }
 
   const existingEmails = employees.map((emp) => emp.email.toLowerCase())
