@@ -1,4 +1,5 @@
-import { Search } from 'lucide-react'
+import { Search, X } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 
 interface EmployeeSearchProps {
   search: string
@@ -19,18 +20,41 @@ function EmployeeSearch({
   onSearchChange,
   onDepartmentChange,
 }: EmployeeSearchProps) {
+  const searchInputRef = useRef<HTMLInputElement>(null)
+
+  // Auto-focus the search bar when the directory mounts.
+  useEffect(() => {
+    searchInputRef.current?.focus()
+  }, [])
+
+  function handleClearSearch() {
+    onSearchChange('')
+    searchInputRef.current?.focus()
+  }
+
   return (
     <div className="search-controls">
       <div className="search-inputs">
         <div className="search-input-wrap">
           <Search size={16} className="search-icon" aria-hidden="true" />
           <input
+            ref={searchInputRef}
             type="text"
             placeholder="Search by employee name..."
             aria-label="Search employees by name"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
           />
+          {search.length > 0 && (
+            <button
+              type="button"
+              className="search-clear-btn"
+              aria-label="Clear search"
+              onClick={handleClearSearch}
+            >
+              <X size={15} />
+            </button>
+          )}
         </div>
 
         <select

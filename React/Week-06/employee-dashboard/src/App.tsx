@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { Plus, X } from 'lucide-react'
+import { useState } from 'react'
 import './App.css'
 import DashboardStats from './components/DashboardStats'
 import EmployeeForm from './components/EmployeeForm'
@@ -7,6 +8,8 @@ import EmployeeSearch from './components/EmployeeSearch'
 import EmptyState from './components/EmptyState'
 import Header from './components/Header'
 import { DEPARTMENTS, initialEmployees } from './data/initialEmployees'
+import { useLocalStorage } from './hooks/useLocalStorage'
+import { useToggle } from './hooks/useToggle'
 import type { Employee } from './types/employee'
 
 const STORAGE_KEY = 'employee_dashboard_employees'
@@ -27,36 +30,29 @@ function isValidEmployee(value: unknown): value is Employee {
   )
 }
 
-// Load saved employees once during initial mount; fallback to seed data on first visit.
-function loadStoredEmployees(): Employee[] {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved === null) {
-      return initialEmployees
-    }
-    const parsed: unknown = JSON.parse(saved)
-    if (!Array.isArray(parsed)) {
-      return initialEmployees
-    }
-    return parsed.filter(isValidEmployee)
-  } catch {
+function validateEmployeesPayload(parsed: unknown): Employee[] {
+  if (!Array.isArray(parsed)) {
     return initialEmployees
   }
+  return parsed.filter(isValidEmployee)
 }
 
 function App() {
-  const [employees, setEmployees] = useState<Employee[]>(loadStoredEmployees)
+  const [employees, setEmployees] = useLocalStorage<Employee[]>(
+    STORAGE_KEY,
+    initialEmployees,
+    validateEmployeesPayload,
+  )
+  const {
+    value: showForm,
+    toggle: toggleForm,
+    disable: closeForm,
+  } = useToggle(false)
   const [search, setSearch] = useState<string>('')
   const [departmentFilter, setDepartmentFilter] = useState<string>('All')
-  const [nextEmployeeId, setNextEmployeeId] = useState<number>(() => {
-    const initial = loadStoredEmployees()
-    return Math.max(105, ...initial.map((emp) => emp.id)) + 1
-  })
-
-  // Keep localStorage synchronized whenever employees are added, deleted, or restored.
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(employees))
-  }, [employees])
+  const [nextEmployeeId, setNextEmployeeId] = useState<number>(
+    () => Math.max(105, ...employees.map((emp) => emp.id)) + 1,
+  )
 
   // Keep department filter options aligned with existing seed departments and new additions.
   const availableDepartments = Array.from(
@@ -79,6 +75,7 @@ function App() {
   function handleAdd(newEmployee: Employee) {
     setEmployees((prev) => [...prev, newEmployee])
     setNextEmployeeId((prev) => prev + 1)
+    closeForm()
   }
 
   function handleDelete(id: number) {
@@ -109,11 +106,13 @@ function App() {
       <main className="dashboard-content">
         <DashboardStats employees={employees} />
 
-        <EmployeeForm
-          onAdd={handleAdd}
-          nextId={nextEmployeeId}
-          existingEmails={existingEmails}
-        />
+        {showForm && (
+          <EmployeeForm
+            onAdd={handleAdd}
+            nextId={nextEmployeeId}
+            existingEmails={existingEmails}
+          />
+        )}
 
         <section className="panel" aria-label="Employee directory">
           <div className="panel-header">
@@ -121,6 +120,14 @@ function App() {
               <h2>All employees</h2>
               <p className="panel-subtitle">Manage your team members</p>
             </div>
+            <button
+              type="button"
+              className={showForm ? 'btn-secondary' : 'btn-primary'}
+              onClick={toggleForm}
+            >
+              {showForm ? <X size={16} /> : <Plus size={16} />}
+              <span>{showForm ? 'Close form' : 'Add employee'}</span>
+            </button>
           </div>
 
           <EmployeeSearch
